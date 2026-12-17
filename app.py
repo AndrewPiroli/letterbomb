@@ -82,7 +82,7 @@ def count_unique_letterbombs(path="./log/info.log"):
 
 def _index(error=None):
     rs = make_response(
-        render_template("index.html", region="U", error=error, num_lb=count_unique_letterbombs())
+        render_template("index.html", region="U", error=error, num_lb=count_unique_letterbombs(), bundle_checked=request.args.get("nobundle") != "1",)
     )
     rs.headers["Expires"] = "Thu, 01 Dec 1983 20:00:00 GMT"
     return rs
